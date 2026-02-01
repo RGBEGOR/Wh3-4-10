@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Германия и Италия: развитие после поражения</title>
+  <link rel="shortcut icon" href="img/ico.png" type="images/png">
+  <style>
+    :root{
+      --bg:#0f1b2b;
+      --card:#13243a;
+      --text:#eaf0f8;
+      --muted:#b7c3d6;
+      --gold:#d4af37;
+      --shadow:0 8px 22px rgba(0,0,0,.35);
+      --line: rgba(212,175,55,.35);
+    }
+    *{box-sizing:border-box}
+    body{
+      font-family:"Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      margin:0; padding:0;
+      background:url('./img/BG.png') no-repeat center/cover fixed;
+      background-color:var(--bg);
+      color:var(--text);
+    }
+    header{
+      background-color:var(--bg);
+      color:#fff;
+      padding:20px; text-align:center; margin-bottom:20px;
+      border-bottom:1px solid var(--line);
+    }
+    header img{ width:65px; margin-right:10px; vertical-align:middle; }
+    header h1{ display:inline-block; font-size:24px; margin:0; }
+
+    .container{
+      padding:20px; max-width:900px; margin:0 auto;
+      background:var(--card); border-radius:10px; box-shadow:var(--shadow);
+      animation:slideIn 1s ease-in-out;
+      border:1px solid rgba(255,255,255,.06);
+      backdrop-filter: blur(6px);
+    }
+    p{ font-size:18px; color:var(--text); }
+    h2{ color:#fff; margin-top:20px; font-size:25px; position:relative; }
+    h2::after{
+      content:""; display:block; height:3px; width:84px; margin-top:8px;
+      background:linear-gradient(90deg, transparent, var(--gold), transparent);
+      border-radius:999px;
+    }
+
+    .image-container{ text-align:center; margin:20px 0; }
+    .image-container img{
+      max-width:100%; height:auto; border-radius:10px;
+      transition:transform .3s ease, box-shadow .3s ease;
+      box-shadow:0 6px 16px rgba(0,0,0,.35);
+      border:1px solid rgba(255,255,255,.08);
+    }
+    .image-container img:hover{ transform:scale(1.04); box-shadow:0 14px 28px rgba(0,0,0,.45); }
+    .caption{ margin-top:10px; font-size:14px; color:var(--muted); }
+
+    .fade-in{ animation:fadeIn 2s ease-in-out; }
+    @keyframes fadeIn{ from{opacity:0} to{opacity:1} }
+    @keyframes slideIn{ from{ transform:translateY(50px); opacity:0 } to{ transform:translateY(0); opacity:1 } }
+
+    /* ===== Выделение целого предложения (hover-подсказка) ===== */
+    .mark{
+      position:relative;
+      display:inline;
+      padding:0 .2em;
+      border-radius:8px;
+      cursor:help;
+      background:rgba(212,175,55,.08);
+      box-shadow: inset 0 0 0 1px rgba(212,175,55,.22);
+      transition:filter .15s ease, background .15s ease, box-shadow .15s ease;
+    }
+    .mark:hover{
+      filter:brightness(1.08);
+      background:rgba(212,175,55,.12);
+      box-shadow: inset 0 0 0 1px rgba(212,175,55,.35);
+    }
+
+    /* Popover (одно на весь сайт) */
+    .term-popover{
+      position:fixed;
+      z-index:9999;
+      width:min(380px, calc(100vw - 28px));
+      background:rgba(10,18,30,.92);
+      border:1px solid rgba(212,175,55,.45);
+      box-shadow:0 18px 50px rgba(0,0,0,.55);
+      border-radius:12px;
+      padding:12px 12px 10px;
+      backdrop-filter: blur(10px);
+      display:none;
+      transform: translateY(6px);
+      opacity:0;
+      transition:opacity .14s ease, transform .14s ease;
+    }
+    .term-popover.show{
+      display:block;
+      opacity:1;
+      transform: translateY(0);
+    }
+    .term-popover .t-title{
+      font-weight:800;
+      color:#fff;
+      font-size:15px;
+      margin:0 0 6px 0;
+      letter-spacing:.2px;
+      display:flex;
+      align-items:center;
+      gap:8px;
+    }
+    .term-popover .t-badge{
+      font-size:12px;
+      color:var(--gold);
+      border:1px solid rgba(212,175,55,.35);
+      padding:2px 8px;
+      border-radius:999px;
+      background:rgba(212,175,55,.08);
+      white-space:nowrap;
+    }
+    .term-popover .t-desc{
+      margin:0;
+      font-size:14px;
+      line-height:1.35;
+      color:rgba(234,240,248,.92);
+    }
+    .term-popover .t-hint{
+      margin-top:8px;
+      font-size:12px;
+      color:rgba(183,195,214,.9);
+      border-top:1px solid rgba(255,255,255,.08);
+      padding-top:8px;
+    }
+
+    /* ===== Компактный мини-таймлайн ===== */
+    .mini-timeline{
+      margin-top:16px;
+      border:1px solid rgba(255,255,255,.08);
+      border-radius:12px;
+      padding:14px;
+      background:rgba(15,27,43,.35);
+      box-shadow:0 10px 26px rgba(0,0,0,.25);
+    }
+    .mini-timeline .tl-row{
+      display:grid;
+      grid-template-columns: 84px 14px 1fr;
+      gap:12px;
+      align-items:start;
+      padding:8px 0;
+    }
+    .mini-timeline .tl-row + .tl-row{
+      border-top:1px solid rgba(255,255,255,.06);
+    }
+    .mini-timeline .tl-year{
+      font-weight:800;
+      color:#fff;
+      font-size:14px;
+      letter-spacing:.3px;
+      opacity:.95;
+    }
+    .mini-timeline .tl-dot{
+      width:10px; height:10px;
+      border-radius:999px;
+      margin-top:3px;
+      background:var(--gold);
+      box-shadow:0 0 0 4px rgba(212,175,55,.14);
+      position:relative;
+    }
+    .mini-timeline .tl-dot::after{
+      content:"";
+      position:absolute;
+      left:50%;
+      top:12px;
+      transform:translateX(-50%);
+      width:2px;
+      height:calc(100% + 12px);
+      background:linear-gradient(to bottom, rgba(212,175,55,.55), rgba(212,175,55,0));
+      opacity:.7;
+    }
+    .mini-timeline .tl-row:last-child .tl-dot::after{ display:none; }
+    .mini-timeline .tl-text{
+      color:rgba(234,240,248,.92);
+      font-size:14px;
+      line-height:1.35;
+    }
+    .mini-timeline .tl-text strong{ color:#fff; }
+    .mini-timeline .tl-note{
+      margin-top:10px;
+      font-size:12px;
+      color:rgba(183,195,214,.9);
+      border-top:1px solid rgba(255,255,255,.08);
+      padding-top:10px;
+    }
+
+    footer{
+      position:relative;
+      padding:14px 14px;
+      background-color:var(--bg);
+      color:#fff;
+      margin-top:20px;
+      border-top:1px solid var(--line);
+    }
+    .footer-inner{
+      max-width:900px;
+      margin:0 auto;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:12px;
+    }
+    .footer-text{
+      text-align:center;
+      font-size:14px;
+      color:rgba(234,240,248,.92);
+    }
+
+    @media (max-width: 740px){
+      p{ font-size:17px; }
+      .mini-timeline .tl-row{ grid-template-columns: 76px 14px 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="./img/LOGO.png" alt="Логотип" title="Логотип">
+    <h1>2.4. Германия и Италия: прогресс после поражения</h1>
+  </header>
+
+  <div class="container">
+
+    <section>
+      <h2>Германия в 1945 году: разруха и оккупация</h2>
+      <p>
+        В 1945 году территория Германии находилась в крайне плачевном состоянии: авиацией были разрушены Гамбург, Дрезден, Берлин,
+        Мюнхен, Нюрнберг и города Рурского угольно-металлургического бассейна.
+      </p>
+      <p>
+        <span class="mark" data-title="Картина времени">
+          Миллионы голодных беженцев заполнили дороги и магистрали, а города лежали в руинах.
+        </span>
+        Германия потеряла 6,5 миллиона жителей, уровень жизни резко упал.
+      </p>
+      <p>
+        Государства-победители разделили территорию Германии на четыре зоны оккупации и взяли власть в стране в свои руки.
+        Берлин также был разделён на четыре сектора; союзники распустили многие немецкие конторы и организации.
+      </p>
+
+      <div class="image-container fade-in">
+        <img src="./img/K1.png" alt="Германия после войны" title="Германия после войны">
+        <div class="caption">Разрушенные города и гуманитарная катастрофа после поражения</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Переустройство и появление двух государств</h2>
+      <p>
+        Были созданы условия для превращения Германии в миролюбивое, демократическое государство:
+        восстановлены запрещённые нацистами партии и общественные организации.
+      </p>
+      <p>
+        Коммунисты и социал-демократы объединились и образовали <span class="mark" data-title="Термин">Объединённую социалистическую партию Германии (ОСПГ)</span>.
+      </p>
+      <p>
+        <span class="mark" data-title="1949">
+          В 1949 году был утверждён Основной закон ФРГ, а 7 сентября 1949 года провозглашено образование ФРГ со столицей в Бонне.
+        </span>
+        Канцлером был избран Конрад Аденауэр.
+      </p>
+      <p>
+        7 октября 1949 года в восточной части Германии (бывшая зона оккупации СССР) была образована ГДР,
+        столицей стал Восточный Берлин. В течение 40 лет Германия оставалась разделённой на два государства.
+      </p>
+
+      <div class="image-container fade-in">
+        <img src="./img/K2.png" alt="Раздел Германии" title="Раздел Германии">
+        <div class="caption">Раздел Германии на оккупационные зоны и формирование ФРГ/ГДР</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Экономический подъём ФРГ и курс Аденауэра</h2>
+      <p>
+        Экономика ФРГ в 1950–1960-е годы развивалась быстрыми темпами. Низкие военные расходы, американская помощь по «плану Маршалла»,
+        использование дешёвой иностранной рабочей силы и ввоз нового оборудования ускорили восстановление хозяйства.
+      </p>
+      <p>
+        <span class="mark" data-title="Внешняя политика">
+          Аденауэр стремился вернуть ФРГ в международное сообщество и преодолеть послевоенную изоляцию.
+        </span>
+        Страна постепенно избавлялась от оккупационного режима и возвращала независимость; канцлер совершил визиты в Париж, Рим, Лондон и Вашингтон.
+      </p>
+      <p>
+        В 1955 году ФРГ стала членом НАТО; после вступления в силу Парижского соглашения период оккупации для ФРГ завершился.
+        Аденауэр ушёл в отставку в 1963 году. Людвиг Эрхард, известный как «отец немецкого экономического чуда», пытался провести программу
+        свободного и динамичного общества, но страна переживала экономическую депрессию.
+      </p>
+
+      <div class="image-container fade-in">
+        <img src="./img/K3.png" alt="Конрад Аденауэр" title="Конрад Аденауэр">
+        <div class="caption">Конрад Аденауэр: восстановление и возвращение ФРГ в мировую политику</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Путь к объединению Германии</h2>
+      <p>
+        В начале 1980-х годов произошла смена политических сил: в 1982 году канцлером ФРГ стал христианский демократ Гельмут Коль.
+        При нём были сокращены налоги, регламентированы государственные расходы, снижено вмешательство государства в бизнес и стимулирована конкуренция.
+      </p>
+      <p>
+        <span class="mark" data-title="1989–1990">
+          В 1989 году в ГДР началась революция, была снесена Берлинская стена — символ «холодной войны», а 3 октября 1990 года Германия объединилась.
+        </span>
+        На выборах 1990 года снова победила коалиция во главе с Гельмутом Колем.
+      </p>
+
+      <div class="image-container fade-in">
+        <img src="./img/K4.png" alt="Объединение Германии" title="Объединение Германии">
+        <div class="caption">Берлинская стена и объединение Германии (1989–1990)</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Италия после войны: реформы и выбор Запада</h2>
+      <p>
+        Фашистский режим и Вторая мировая война принесли Италии огромные бедствия: около 330 тысяч человек погибли или пропали без вести,
+        сотни тысяч были ранены, миллионы остались без жилья. Италия потеряла все колонии, в страну были введены англо-американские войска.
+      </p>
+      <p>
+        Правительство национального единства провело реформы: неиспользуемые земли помещиков передали крестьянам, зарплата стала расти
+        вместе с ценами, запретили увольнять работников без согласия профсоюза, на предприятиях создали рабочие советы.
+      </p>
+      <p>
+        <span class="mark" data-title="Холодная война">
+          В 1947 году после вмешательства США коммунисты были отстранены от власти, и правительство Алчиде де Гаспери взяло курс на союз с Западом.
+        </span>
+        Италия присоединилась к «Плану Маршалла», в 1949 году стала членом НАТО, на её территории разместились военные базы США.
+      </p>
+
+      <div class="image-container fade-in">
+        <img src="./img/K5.png" alt="Алчиде де Гаспери" title="Алчиде де Гаспери">
+        <div class="caption">Алчиде де Гаспери и курс на западные союзы и интеграцию</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>«Итальянское экономическое чудо» и кризисы</h2>
+      <p>
+        Италия активно поддерживала европейскую интеграцию: в 1957 году был подписан Римский договор о создании Европейского экономического
+        сотрудничества (ЕЭС).
+      </p>
+      <p>
+        Присоединение к «Плану Маршалла», обновление капитала, приток иностранных инвестиций, высокий внутренний спрос, поддержка монополий
+        и внедрение научно-технических новшеств обеспечили бурный рост экономики.
+      </p>
+      <p>
+        <span class="mark" data-title="Конец 1950-х">
+          В конце 1950-х началась «экономическая революция», известная как «итальянское экономическое чудо».
+        </span>
+        Однако в основном выигрывал промышленно развитый Север, а Юг оставался источником бедности и социальной напряжённости.
+      </p>
+      <p>
+        В 1974 году начался глубокий экономический кризис: рост производства почти прекратился, увеличилась безработица, вырос дефицит внешней торговли,
+        ускорился рост цен — особенно тяжело это ударило по малообеспеченным слоям населения.
+      </p>
+
+      <div class="image-container fade-in">
+        <img src="./img/K6.png" alt="Экономика Италии" title="Экономика Италии">
+        <div class="caption">«Экономическое чудо» и последующий кризис 1974 года</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Политический кризис и мафия</h2>
+      <p>
+        Во внешней политике Италия продолжала придерживаться «атлантического курса», но развивала экономическое сотрудничество и с социалистическими
+        странами, включая СССР.
+      </p>
+      <p>
+        Конец 1970-х — начало 1980-х годов сопровождались углублением политического кризиса, ростом терроризма и слабой реакцией властей
+        на последствия землетрясения 1980 года. К 1980-м годам сформировалось коалиционное правительство, но оно было нестабильным,
+        частая смена кабинетов стала «итальянской традицией».
+      </p>
+      <p>
+        <span class="mark" data-title="Причина нестабильности">
+          Кризис государственных институтов был связан и с деятельностью мафии, которая вместе с коррумпированными элементами системы стала большой силой.
+        </span>
+        В 80–90-е годы XX века в Италии развернулась борьба с мафией.
+      </p>
+
+      <div class="image-container fade-in">
+        <img src="./img/K7.png" alt="Политическая нестабильность" title="Политическая нестабильность">
+        <div class="caption">Политический кризис, терроризм и борьба с мафией</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Таймлайн</h2>
+
+      <div class="mini-timeline" aria-label="Мини-таймлайн ключевых событий">
+        <div class="tl-row">
+          <div class="tl-year">1945</div>
+          <div class="tl-dot" aria-hidden="true"></div>
+          <div class="tl-text"><strong>Германия:</strong> разрушения, гуманитарная катастрофа, раздел на зоны оккупации.</div>
+        </div>
+        <div class="tl-row">
+          <div class="tl-year">1949</div>
+          <div class="tl-dot" aria-hidden="true"></div>
+          <div class="tl-text"><strong>ФРГ/ГДР:</strong> 7 сентября — создание ФРГ; 7 октября — образование ГДР.</div>
+        </div>
+        <div class="tl-row">
+          <div class="tl-year">1955</div>
+          <div class="tl-dot" aria-hidden="true"></div>
+          <div class="tl-text"><strong>ФРГ:</strong> вступление в НАТО; окончание периода оккупации по Парижскому соглашению.</div>
+        </div>
+        <div class="tl-row">
+          <div class="tl-year">1989</div>
+          <div class="tl-dot" aria-hidden="true"></div>
+          <div class="tl-text"><strong>ГДР:</strong> революция и падение Берлинской стены.</div>
+        </div>
+        <div class="tl-row">
+          <div class="tl-year">1990</div>
+          <div class="tl-dot" aria-hidden="true"></div>
+          <div class="tl-text"><strong>Германия:</strong> 3 октября — объединение страны.</div>
+        </div>
+        <div class="tl-row">
+          <div class="tl-year">1947–1949</div>
+          <div class="tl-dot" aria-hidden="true"></div>
+          <div class="tl-text"><strong>Италия:</strong> курс де Гаспери на Запад; План Маршалла; вступление в НАТО.</div>
+        </div>
+        <div class="tl-row">
+          <div class="tl-year">1957</div>
+          <div class="tl-dot" aria-hidden="true"></div>
+          <div class="tl-text"><strong>Италия:</strong> Римский договор и европейская интеграция (ЕЭС).</div>
+        </div>
+        <div class="tl-row">
+          <div class="tl-year">1974</div>
+          <div class="tl-dot" aria-hidden="true"></div>
+          <div class="tl-text"><strong>Италия:</strong> глубокий экономический кризис, рост безработицы и дефицита.</div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Popover для выделенных предложений -->
+  <div class="term-popover" id="termPopover" role="dialog" aria-hidden="true">
+    <div class="t-title">
+      <span id="tpTitle">Важно</span>
+      <span class="t-badge" id="tpBadge">Контроль</span>
+    </div>
+    <p class="t-desc" id="tpDesc"></p>
+    <div class="t-hint" id="tpHint">Наведи на выделенное предложение — подсказка появится. На телефоне: тап.</div>
+  </div>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-text">
+        &copy; 2026 Leader IT Образовательный контент с поддержкой ИИ — Германия и Италия: прогресс после поражения
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function(){
+      const pop = document.getElementById('termPopover');
+      const tpTitle = document.getElementById('tpTitle');
+      const tpDesc  = document.getElementById('tpDesc');
+      const tpBadge = document.getElementById('tpBadge');
+
+      const FIXED_DESC = "Эти события встретятся в контрольном тестировании, будьте внимательны.";
+
+      let hideTimer = null;
+      let lockedByTap = false;
+
+      function clamp(v, min, max){ return Math.max(min, Math.min(max, v)); }
+
+      function placePopoverNear(el){
+        const r = el.getBoundingClientRect();
+        const pad = 10;
+        const desiredX = r.left + Math.min(r.width, 120) + 10;
+        const desiredY = r.top + r.height + 10;
+        pop.style.left = clamp(desiredX, pad, window.innerWidth - pop.offsetWidth - pad) + 'px';
+        pop.style.top  = clamp(desiredY, pad, window.innerHeight - pop.offsetHeight - pad) + 'px';
+      }
+
+      function showFor(el){
+        if (!el) return;
+        tpTitle.textContent = el.getAttribute('data-title') || "Важно";
+        tpBadge.textContent = "Контроль";
+        tpDesc.textContent  = FIXED_DESC;
+        pop.style.display = 'block';
+        placePopoverNear(el);
+        pop.classList.add('show');
+        pop.setAttribute('aria-hidden', 'false');
+      }
+
+      function hide(){
+        pop.classList.remove('show');
+        pop.setAttribute('aria-hidden', 'true');
+        setTimeout(() => {
+          if (!pop.classList.contains('show')) pop.style.display = 'none';
+        }, 140);
+      }
+
+      function scheduleHide(){
+        clearTimeout(hideTimer);
+        hideTimer = setTimeout(() => {
+          if (!lockedByTap) hide();
+        }, 120);
+      }
+
+      document.querySelectorAll('.mark').forEach(el => {
+        el.addEventListener('mouseenter', () => {
+          lockedByTap = false;
+          clearTimeout(hideTimer);
+          showFor(el);
+        });
+        el.addEventListener('mouseleave', () => scheduleHide());
+      });
+
+      pop.addEventListener('mouseenter', () => clearTimeout(hideTimer));
+      pop.addEventListener('mouseleave', () => scheduleHide());
+
+      document.addEventListener('touchstart', (e) => {
+        const t = e.target.closest && e.target.closest('.mark');
+        if (t){
+          if (pop.classList.contains('show')) {
+            lockedByTap = false;
+            hide();
+          } else {
+            lockedByTap = true;
+            showFor(t);
+          }
+        } else {
+          lockedByTap = false;
+          hide();
+        }
+      }, {passive:true});
+
+      window.addEventListener('scroll', () => { lockedByTap = false; hide(); }, {passive:true});
+      window.addEventListener('resize', () => { lockedByTap = false; hide(); });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape'){ lockedByTap = false; hide(); }
+      });
+    })();
+  </script>
+</body>
+</html>
